@@ -9,13 +9,15 @@
 | Primary persona | Darren, 19, support level **Guided** |
 | CRUD entity | `SafetyCheck` |
 | External services (all free) | Telegram Bot API, Gmail API, Tesseract OCR, Google Safe Browsing API, VirusTotal API (free tier), APScheduler |
-| Version / date | v0.7, 13 Dec 2026 (A7 scoring table and E11 after Manas's peer review, save on verdict, ScamRule table, pinning, setup helper actor, extra journey row). v0.6, 13 Dec 2026 (Ask my helper goes to 3O and 1O, Figma screen map; log-in is owned by UC-04). v0.5, 10 Dec (teacher feedback: users who start in the Telegram bot stay in the chat). v0.4, 9 Dec: rubric review fixes |
+| Version / date | v0.8, 13 Dec 2026 (aligned Scenario message with A5 Singpass rule, added `POST /checks/<id>/decision` route, clarified built-in URL checks alongside `ScamRule`, aligned A11/AF3 bot reply wording, renamed AF2 journey row). v0.7, 13 Dec 2026 (A7 scoring table and E11 after Manas's peer review, save on verdict, ScamRule table, pinning, setup helper actor, extra journey row). v0.6, 13 Dec 2026 (Ask my helper goes to 3O and 1O, Figma screen map; log-in is owned by UC-04). v0.5, 10 Dec (teacher feedback: users who start in the Telegram bot stay in the chat). v0.4, 9 Dec: rubric review fixes |
 
 > **Changes on 10 Dec 2026 (teacher feedback):** if the user is already in the Telegram bot, it is easier for them to stay in that chat than to move to the website. The bot now gives the full answer in the chat, adds **Mark as safe** on Be careful results, and lets the user view, rename and delete checks there too (8, 11a to 11c, BR11, new Figma screens 1N to 1T). The website stays for setup, connecting Gmail, the full history and admin rules.
 
 > **Changes on 13 Dec 2026:** Log-in is owned by UC-04 (Feature 4): the `User` table, the `/login`, `/login/pin` and `/forgot-password` routes and screens 4J, 4K, 4L, 4Q and 4R. UC-01 only uses it. **Ask my helper** now opens Feature 3's screen 3O on the website (a help request with the check attached and Strange message picked) and 1O in the bot (AF3). The results use the agreed wording: Safe is shown as "No known problems found", with Be careful and Stop. There is no "big payment" alert any more (UC-02, UC-04): a pay check Stop sends a help request, so nothing in UC-01 changes for it. New section 20 lists every Figma screen and the step it covers. New section 16a plans the Python classes, and section 19 no longer says WhatsApp has no free bot option.
 
 > **Changes in v0.7 (13 Dec 2026):** each check is saved as soon as it has a result and the decision is added when the user taps (A8, A10). New `ScamRule` table, pinning (11b-4, BR4, daily clean-up job), setup helper actor and an extra journey row. After Manas's peer review: a scoring table for A7 (Stop rules count 2, Be careful rules count 1) and E11 for users with no helper. Alternate flows are now numbered AF1 to AF7 so they are not mixed up with main flow steps A1 to A11.
+
+> **Changes in v0.8 (13 Dec 2026):** aligned Darren's sample message in Section 4 so the "They want your Singpass" reason comes directly from A5 text rules rather than webpage scraping; added `POST /checks/<id>/decision` to Sections 16 and 18 for website button choices (A10); clarified that `KeywordChecker` runs built-in URL checks (misspelled brands, shorteners, strange TLDs) alongside admin `ScamRule` rows; aligned A11/AF3 bot reply wording; renamed the AF2 journey row to "No known problems found".
 
 ---
 
@@ -48,7 +50,7 @@ Let a user check a suspicious link or message **without typing**, and get a simp
 
 ## 4. Scenario (narrative)
 
-Darren gets a WhatsApp message: "Congrats! Claim 10,000 free Robux here: robux-gift.xyz/login". He was shown in setup to hold the message and tap **Share → Telegram → ThinkFirst**. A few seconds later the bot replies: "🛑 Stop. This is a trick. Real game companies never ask for your login on a strange website." with buttons **Tell me why**, **OK, I won't tap it** and **Ask my helper**. He taps **Tell me why** and sees three short reasons with pictures: "They want your Singpass", "The website name is strange", "Free gifts from strangers are tricks". He taps **OK, I won't tap it**. The check is saved in his ThinkFirst history as "Robux trick", which he can rename or delete later, right there in the bot chat.
+Darren gets a WhatsApp message: "Congrats! Claim 10,000 free Robux — log in with Singpass here: robux-gift.xyz/login". He was shown in setup to hold the message and tap **Share → Telegram → ThinkFirst**. A few seconds later the bot replies: "🛑 Stop. This is a trick. Real game companies never ask for your login on a strange website." with buttons **Tell me why**, **OK, I won't tap it** and **Ask my helper**. He taps **Tell me why** and sees three short reasons with pictures: "They want your Singpass", "The website name is strange", "Free gifts from strangers are tricks". He taps **OK, I won't tap it**. The check is saved in his ThinkFirst history as "Robux trick", which he can rename or delete later, right there in the bot chat.
 
 The next week, an email arrives saying his "DBS account is locked". Darren turned on email scanning during setup, so ThinkFirst has already checked it. He gets a Telegram message from the bot: "🛑 An email from 'DBS Bank' has a trick link. Don't tap it."
 
@@ -96,7 +98,7 @@ Any one of these:
    - Buttons: **OK, I won't tap it** and **Ask my helper**. Guided and Independent users also get **I understand, continue**: on a Stop result for Guided users, the bot adds this button only after 5 seconds (by editing its message), and pressing it asks "Are you sure?" once. Learning users never get a continue button on Stop (UC-04 section 4). On a Be careful result, the bot also shows Mark as safe (see 11b).
 9. User taps a button.
 10. System records the decision on the saved check. If the user never taps a button, the check stays saved with no decision, so it still appears in **My checks** and is re-checked (11d).
-11. Bot replies "Good choice!" if the user chose **OK, I won't tap it** or **Ask my helper**.
+11. If the user chose **OK, I won't tap it**, the bot replies "Good choice!" (1X). If the user chose **Ask my helper**, the bot replies "Good choice! I told your helper, [name]." (AF3, 1O).
 
 **How A7 scores a message.** Each rule that matches adds its weight: a Stop rule counts 2 and a Be careful rule counts 1. The admin can add, change or remove rules and set each rule to Stop or Be careful (11e), which sets its weight.
 
@@ -131,7 +133,7 @@ Total score: 0 = No known problems found, 1 = Be careful, 2 or more = Stop. So t
 
 ### 10b. Big Check button (clipboard)
 1. User copies a link or message anywhere, opens ThinkFirst, and taps the large **Check** button.
-2. Browser asks once for clipboard permission; system reads the copied text and continues at A5. `source` is manual.
+2. Browser asks for clipboard permission (requires HTTPS or `localhost`; some mobile browsers such as iOS Safari prompt "Paste" on each tap); system reads the copied text and continues at A5. `source` is manual.
 
 ### 10c. Text box (fallback only)
 1. Shown under **Other ways to check** for users who prefer typing or whose browser blocks clipboard access.
@@ -174,7 +176,7 @@ A separate APScheduler job runs once a day and deletes unpinned checks older tha
 | --- | --- | --- | --- |
 | AF1 | A1 | User does not use Telegram | Use the big Check button (10b), screenshot (10a) or email scanning (B) instead |
 | AF2 | A7 | Content looks safe | Bot replies ✅ "No known problems found. If someone asks for money or passwords, check again." |
-| AF3 | A9 | User taps **Ask my helper** | System creates a help request with the check attached and **Strange message** already picked (UC-03 trigger 2). On the website this opens Feature 3's screen 3O; in the bot it stays in the chat and the bot replies "I told your helper, [name]" (1O). Trusted supporters and guardians see only the flagged link and reason (BR2) |
+| AF3 | A9 | User taps **Ask my helper** | System creates a help request with the check attached and **Strange message** already picked (UC-03 trigger 2). On the website this opens Feature 3's screen 3O; in the bot it stays in the chat and the bot replies "Good choice! I told your helper, [name]." (1O). Trusted supporters and guardians see only the flagged link and reason (BR2) |
 | AF4 | A9 | Guided or Independent user taps **I understand, continue** on a Stop result | Guided: the button appears only after the 5-second pause (BR3). Both: system asks once, "Are you sure?", offers **Ask my helper** again, then records decision `continued`. The helper is not told unless the user agreed to it in UC-02 |
 | AF5 | 11b | User marks a check as "This was a scam" | System offers to report it to ScamShield via a link (no data sent automatically) |
 | AF6 | A5 | Forwarded message has no link, only text (e.g. "send me your OTP") | Rules check the words only; APIs are skipped |
@@ -235,7 +237,7 @@ A separate APScheduler job runs once a day and deletes unpinned checks older tha
 
 **UrlCache**: url_hash, safe_browsing_result, virustotal_result, checked_at (24-hour cache shared by all users; holds no user data).
 
-**ScamRule** (managed in 11e, read by `KeywordChecker`)
+**ScamRule** (managed in 11e, read by `KeywordChecker` alongside built-in URL checks for misspelled brands, shortened links and strange domain endings from A7)
 
 | Field | Type | Notes |
 | --- | --- | --- |
@@ -258,7 +260,8 @@ A separate APScheduler job runs once a day and deletes unpinned checks older tha
 | POST | `/gmail/disconnect` | Stop checking emails and delete the token |
 | GET | `/checks` | List my checks |
 | GET | `/checks/<id>` | View one check |
-| GET/POST | `/checks/<id>/edit` | Update label or verdict |
+| POST | `/checks/<id>/decision` | Record the user's button choice on a website result (`stopped`, `asked_helper`, `continued`, A10) |
+| GET/POST | `/checks/<id>/edit` | Update label or verdict (including **Mark as safe** on Be careful results, 11b) |
 | POST | `/checks/<id>/delete` | Delete a check |
 | POST | `/checks/<id>/pin` | Pin or unpin a check (BR4) |
 | GET/POST | `/admin/rules` | Admin lists and adds scam keyword rules |
@@ -271,7 +274,7 @@ The project guide asks for Python classes and objects. UC-01 uses these:
 | Class | Kind | What it does |
 | --- | --- | --- |
 | `Checker` | Base class | Defines `check(content) -> CheckResult`. Every checker gives back the same kind of result, so the scorer can treat them all the same way |
-| `KeywordChecker(Checker)` | Subclass | Runs the local rules from A5 and the admin's `ScamRule` list (11e). Works on text with or without a link (AF6) |
+| `KeywordChecker(Checker)` | Subclass | Runs the local rules from A5 (built-in checks for misspelled brands, shortened links and strange domain endings) plus the admin's `ScamRule` list (11e). Works on text with or without a link (AF6) |
 | `SafeBrowsingChecker(Checker)` | Subclass | Sends each URL (never the message text, BR5) to the Google Safe Browsing Lookup API v4, using `UrlCache` |
 | `VirusTotalChecker(Checker)` | Subclass | Gets the VirusTotal v3 URL report, rate-limited to 4 a minute and cached for 24 hours (BR8) |
 | `CheckResult` | Plain class | Holds `risk_level`, `reason_codes`, `api_results` and `partial` (true when an API didn't answer, E3) |
@@ -289,9 +292,9 @@ The ways in (Telegram, Gmail, screenshot, Check button, text box) all turn the m
 | 3. Understand | Reads 🛑 and one sentence, taps Tell me why | "Oh, it's a trick" | Shows picture and optional voice | Emoji and one sentence work without much reading |
 | 4. Decide | Taps OK, I won't tap it | Relieved, a bit proud | Saves check, replies "Good choice!" | Positive feedback builds the habit |
 | 5. Protected later | Does nothing | Unaware | Gmail scan flags a fake bank email and messages him | Protection without him having to remember |
-| Alt: Looks safe (AF2) | Forwards a message from his game club | Wants a quick yes | Replies ✅ "No known problems found. If someone asks for money or passwords, check again." | A green answer keeps the habit from feeling like a chore |
+| Alt: No known problems found (AF2) | Forwards a message from his game club | Wants a quick yes | Replies ✅ "No known problems found. If someone asks for money or passwords, check again." | A green answer keeps the habit from feeling like a chore |
 | Alt: Continue anyway (AF4) | Waits 5 seconds, taps I understand, continue | Unsure, a bit rushed | Asks "Are you sure?" once and offers Ask my helper again | Friction at the risky moment without taking away his choice |
-| Alt: Ask for help (AF3) | Taps Ask my helper under the Stop result | "I'm not sure. I want Siew Ling to check." | Sends a help request with the check attached, Strange message already picked, and replies "I told your helper, Siew Ling" | He gets help without leaving the chat. The Figma journey map follows this path |
+| Alt: Ask for help (AF3) | Taps Ask my helper under the Stop result | "I'm not sure. I want Siew Ling to check." | Sends a help request with the check attached, Strange message already picked, and replies "Good choice! I told your helper, Siew Ling." | He gets help without leaving the chat. The Figma journey map follows this path |
 
 ## 18. Structured AI prompt version
 
@@ -314,7 +317,7 @@ CONSTRAINTS:
 - APScheduler: Gmail poll every 5 minutes; re-check Safe/Be careful URLs from the last 7 days every 6 hours and set flagged_later; once a day delete unpinned checks older than 90 days.
 - Save each check as soon as it has a result; record the decision when the user taps.
 DATA MODEL: SafetyCheck(id, user_id, source, content, label, risk_level, reason_codes, api_results, decision, user_verdict, pinned, flagged_later, last_rechecked_at, created_at, updated_at); GmailConnection(id, user_id, refresh_token_encrypted, last_history_id, connected_at, active); UrlCache(url_hash, safe_browsing_result, virustotal_result, checked_at); ScamRule(id, rule_type, words, risk_level, reason_text, created_at, updated_at).
-ROUTES: POST /telegram/webhook, GET /checks/new, POST /checks, POST /checks/screenshot, GET /gmail/connect, GET /gmail/callback, POST /gmail/disconnect, GET /checks, GET /checks/<id>, GET|POST /checks/<id>/edit, POST /checks/<id>/delete, POST /checks/<id>/pin, GET|POST /admin/rules, POST /admin/rules/<id>/edit, POST /admin/rules/<id>/delete.
+ROUTES: POST /telegram/webhook, GET /checks/new, POST /checks, POST /checks/screenshot, GET /gmail/connect, GET /gmail/callback, POST /gmail/disconnect, GET /checks, GET /checks/<id>, POST /checks/<id>/decision, GET|POST /checks/<id>/edit, POST /checks/<id>/delete, POST /checks/<id>/pin, GET|POST /admin/rules, POST /admin/rules/<id>/edit, POST /admin/rules/<id>/delete.
 CLASSES: Checker base class with KeywordChecker, SafeBrowsingChecker and VirusTotalChecker subclasses; CheckResult; RiskScorer combines a list of checkers; SafetyCheck model with rename, mark_verdict, record_decision, set_pinned and to_bot_text (section 16a).
 FLOWS: Follow main flows A and B, sections 10a-10c and 11a-11e, alternate flows AF1-AF7 and exception flows E1-E11 from this document. Users log in through UC-04 (Feature 4). Ask my helper opens Feature 3's help request with the check attached.
 OUTPUT WANTED: Low-fidelity mobile wireframes (390 x 844) for the website and mock-ups of the Telegram bot chat, one screen per step, labelled 1A, 1B, and so on: (1) Telegram chat showing a forwarded message and the bot's Stop reply with Tell me why / OK, I won't tap it / Ask my helper; (2) the Tell me why reasons; (3) the 5-second pause and I understand, continue; (4) website home with the big Check button, Check a picture and Other ways to check; (5) results for Safe, Be careful and Stop at the Guided level; (6) My checks list with source icons; (7) check detail with Edit and Delete; (8) delete confirmation; (9) Gmail connect consent; (10) the "now known as a trick" alert card; (11) error screens for E1, E2, E3 and AF7; (12) bot chat screens for Be careful with Mark as safe, Ask my helper, /history, rename and delete, all inside the chat; (13) the admin scam rules page with the E10 error. Use large tap targets, one short sentence per screen, pictures beside every risk word, and no blaming words. After the screens, list which step or flow ID each screen covers.

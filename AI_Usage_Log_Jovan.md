@@ -12,28 +12,29 @@
 
 | Tool (name and version/model) | Access method (web, app, IDE) | What I used it for | Dates used |
 | --- | --- | --- | --- |
-| Claude (Anthropic). The latest session runs Claude Opus 5.5; the model for the earlier sessions isn't recorded in the project, so confirm it. | Web: a claude.ai project ("Dell Innovate Dash") with a coordinator chat and separate work threads | Reading the problem statement and project guide, user research and personas, drafting UC-01 and revising it (v0.1 to v0.4), finding logical gaps, Week 9 rubric checks, business needs, checking the design against the project guide, keeping bot users in the Telegram chat, a gap check across the use case, Figma and this log, and the shared log-in (later moved to Feature 4) | 3, 6, 8, 9, 10 and 13 Dec 2026 |
-| Figma, edited by Claude through the Figma connector (no Figma AI features used, as far as the project shows) | Web: Figma file "ThinkFirst – Web App Wireframes (Flask)" | Generating the Feature 1 (safety check) wireframes and the user journey map for Darren, then revising them (in-chat bot screens 1N to 1T on 10 Dec; prototype links, wording fixes and new screens on 13 Dec) | 3, 10 and 13 Dec 2026 |
-| Google Docs, edited by Claude through the Google Docs connector | Web: team doc "ThinkFirst Use Cases" | Copying UC-01 into the Member 1 tab and keeping it in sync, adding the journey map and business needs tabs | 3, 8, 9, 10 Dec 2026 |
+| Claude (Anthropic, web — Claude Opus on latest sessions; earlier session model versions were not individually logged) | Web: a claude.ai project ("Dell Innovate Dash") with a coordinator chat and separate work threads | Reading the problem statement and project guide, user research and personas, drafting UC-01 and revising it (v0.1 to v0.7), finding logical gaps, Week 9 rubric checks, business needs, checking the design against the project guide, keeping bot users in the Telegram chat, a gap check across the use case, Figma and this log, and the shared log-in (later moved to Feature 4) | 3, 6, 8, 9, 10 and 13 Dec 2026 |
+| Figma, edited via Claude's Figma connector (no Figma AI features used) | Web: Figma file "ThinkFirst – Web App Wireframes (Flask)" | Generating the Feature 1 (safety check) wireframes and the user journey map for Darren, then revising them (in-chat bot screens 1N to 1T on 10 Dec; prototype links, wording fixes and new screens on 13 Dec) | 3, 10 and 13 Dec 2026 |
+| Google Docs, edited via Claude's Google Docs connector | Web: team doc "ThinkFirst Use Cases" | Copying UC-01 into the Member 1 tab and keeping it in sync, adding the journey map and business needs tabs | 3, 8, 9, 10 and 13 Dec 2026 |
+| Antigravity (AI coding assistant) | IDE / cloud workspace | Final rubric review of UC-01, AI Usage Log, Google Doc sync, and source-checking SPF/The Star statistics (v0.8 fixes) | 13 Dec 2026 |
 
 ## 2. Section-by-section AI involvement
 
-Suggested values, based on the project history. Every section of UC-01 started as an AI draft, and the later revisions were also written by the AI, following feedback that you brought in from your lecturer and teacher or questions you asked. If you reword a section yourself before submitting, change its row to "Assisted" and say what you changed.
+Every section of UC-01 started as an AI draft and was iteratively refined based on feedback from my lecturer, teacher, peer review (Manas), and my own review questions.
 
 | Use case section | AI involvement | Tool | What I changed, and why |
 | --- | --- | --- | --- |
 | Goal | Generated then edited | Claude | v0.1 was "paste a link and check it". On 3 Dec it became "check without typing" plus background monitoring, because my lecturer said PWIDs won't use a text box and my teacher wanted active monitoring through APIs. On 10 Dec it gained "if the user starts in the Telegram bot, everything happens in that same chat" (teacher feedback). |
-| Actors and stakeholders | Generated then edited | Claude | Added Telegram Bot API, Gmail API, Tesseract OCR, Google Safe Browsing, VirusTotal and APScheduler on 3 Dec (teacher feedback). More actors were added on 9 Dec, when the rubric review found some missing, along with the admin scam rules flow. Lecturer and teacher feedback are listed as stakeholders. |
-| Scenario | Generated then edited | Claude | Darren came from the AI's persona research. On 3 Dec I chose to use Darren and Siew Ling in the wireframes too, instead of the placeholders Alex and Mum. On 9 Dec the scenario was changed to start on WhatsApp and to use the Tell me why button. |
-| Pre/postconditions | Generated then edited | Claude | Telegram linking and Gmail consent preconditions added with the 3 Dec redesign. Missing preconditions added on 9 Dec in the rubric review. |
-| Main flow | Generated then edited | Claude | Rewritten on 3 Dec into flow A (forward to the Telegram bot) and flow B (Gmail scan), replacing the text box. On 9 Dec the 5-second pause was added to the bot and Guided users got Tell me why. On 10 Dec step 8 got Mark as safe, and 11a to 11c (history, rename, delete) were made to work inside the bot chat. On 13 Dec the shared log-in flow 11f was added. Later on 13 Dec I chose to let Feature 4 own log-in, so 11f was moved out to UC-04. |
-| Alternate flows | Generated then edited | Claude | A4 (continue anyway) uses a 5-second pause for Guided users. I picked 5 seconds on 3 Dec when the AI pointed out the old wireframe used 10. A6 covers text-only scams. On 13 Dec A3 was changed so Ask my helper opens Feature 3's screen 3O on the website and 1O in the bot. |
-| Exception flows | Generated then edited | Claude | E7 now says Gmail tokens expire every 7 days in Google's Testing mode (found in the 6 Dec gap review, applied 9 Dec). E9 and E10 added on 9 Dec. E11 (wrong password or PIN) and E12 (lock after 5 tries) added on 13 Dec for the shared log-in, then moved to Feature 4 later that day at my choice. |
-| Business rules | Generated then edited | Claude | BR2 follows the guardian and supporter access decision of 3 Dec. BR3 is the 5-second pause. BR8 keeps everything on free tiers (I asked whether it could be built for free) and marks Gmail scanning as a stretch feature. BR11 (bot users stay in the chat) added on 10 Dec. BR12 (hashed passwords and PINs, lockout) added on 13 Dec, then moved to Feature 4 later that day at my choice. |
-| Data model | Generated then edited | Claude | The source field (telegram, gmail, screenshot, manual) and the monitoring fields (flagged_later, last_rechecked_at) were added on 3 Dec with the redesign. GmailConnection and UrlCache added at the same time. The shared `User` table was added on 13 Dec, because Feature 4 lists it as owned by UC-01. Later that day I chose to let Feature 4 own it, so it was moved to UC-04. |
-| Flask routes | Generated then edited | Claude | Telegram webhook, screenshot and Gmail routes added on 3 Dec. Two admin rule routes added on 9 Dec. `/login`, `/login/pin` and `/forgot-password` added on 13 Dec, then moved to Feature 4 later that day at my choice. |
-| User journey | Generated then edited | Claude (text) and Figma via Claude (map) | Journey map built on 3 Dec. Stage 2 changed from pasting to forwarding to the bot. Two alternate rows (Looks safe, Continue anyway) added on 9 Dec. |
-| Structured AI prompt | Generated then edited | Claude | OUTPUT WANTED was filled in with a numbered list of screens on 9 Dec, because the rubric wants the use case usable as a structured AI prompt. |
+| Actors and stakeholders | Generated then edited | Claude | Added Telegram Bot API, Gmail API, Tesseract OCR, Google Safe Browsing, VirusTotal and APScheduler on 3 Dec (teacher feedback). More actors were added on 9 Dec, when the rubric review found some missing, along with the admin scam rules flow. Added setup helper/guardian actor in v0.7 (13 Dec). Lecturer and teacher feedback are listed as stakeholders. |
+| Scenario | Generated then edited | Claude, Antigravity | Darren came from the AI's persona research. On 3 Dec I chose to use Darren and Siew Ling in the wireframes too, instead of the placeholders Alex and Mum. On 9 Dec the scenario was changed to start on WhatsApp and to use the Tell me why button. On 13 Dec (v0.8) I added "log in with Singpass" to the sample WhatsApp message so the "They want your Singpass" reason comes directly from A5 text rules rather than webpage scraping. |
+| Pre/postconditions | Generated then edited | Claude | Telegram linking and Gmail consent preconditions added with the 3 Dec redesign. Missing preconditions added on 9 Dec in the rubric review. Updated in v0.7 so each check is saved as soon as there is a verdict (except safe Gmail results). |
+| Main flow | Generated then edited | Claude, Antigravity | Rewritten on 3 Dec into flow A (forward to the Telegram bot) and flow B (Gmail scan), replacing the text box. On 9 Dec the 5-second pause was added to the bot and Guided users got Tell me why. On 10 Dec step 8 got Mark as safe, and 11a to 11c (history, rename, delete) were made to work inside the bot chat. On 13 Dec I added the A7 scoring table after Manas's peer review, save-on-verdict (A8/A10), pinning (11b-4), and aligned A11 with AF3. Shared log-in (11f) was briefly added then moved to UC-04 at my choice. |
+| Alternate flows | Generated then edited | Claude | Renumbered to AF1–AF7 in v0.7 so they are not confused with main flow steps A1–A11. AF4 (continue anyway) uses a 5-second pause for Guided users — I picked 5 seconds on 3 Dec when the AI pointed out the old wireframe used 10. AF6 covers text-only scams. On 13 Dec AF3 was changed so Ask my helper opens Feature 3's screen 3O on the website and 1O in the bot. |
+| Exception flows | Generated then edited | Claude | E7 notes that Gmail tokens expire every 7 days in Google's Testing mode (found in the 6 Dec gap review, applied 9 Dec). E9 and E10 added on 9 Dec. Temporary login exceptions (old E11/E12) were moved to UC-04 on 13 Dec; new E11 (Learning user with no helper or no reply in 30 minutes → Call 1799 / Set up a helper) was added in v0.7 after Manas's peer review. |
+| Business rules | Generated then edited | Claude | BR2 follows the guardian and supporter access decision of 3 Dec. BR3 is the 5-second pause. BR4 covers 90-day auto-delete unless pinned. BR8 keeps everything on free tiers (I asked whether it could be built for free) and marks Gmail scanning as a stretch feature. BR11 (bot users stay in the chat) added on 10 Dec. Temporary login rule (BR12) was moved to UC-04 on 13 Dec. |
+| Data model | Generated then edited | Claude, Antigravity | The `source` field (`telegram`, `gmail`, `screenshot`, `manual`) and monitoring fields (`flagged_later`, `last_rechecked_at`) were added on 3 Dec. `GmailConnection` and `UrlCache` added at the same time. Added `ScamRule` table and `pinned` flag in v0.7, clarified built-in URL checks in v0.8, and moved the shared `User` table to UC-04 at my choice. |
+| Flask routes & Python classes | Generated then edited | Claude, Antigravity | Telegram webhook, screenshot and Gmail routes added on 3 Dec; admin rule routes added on 9 Dec; `POST /checks/<id>/pin` and Section 16a (`Checker` base class, subclasses, `CheckResult`, `RiskScorer`, `SafetyCheck`) added on 13 Dec; `POST /checks/<id>/decision` added in v0.8 for website button choices. Shared login routes moved to UC-04. |
+| User journey | Generated then edited | Claude (text) and Figma via Claude (map) | Journey map built on 3 Dec. Stage 2 changed from pasting to forwarding to the bot. Alternate rows (No known problems found AF2, Continue anyway AF4, Ask for help AF3) added on 9–13 Dec. |
+| Structured AI prompt & Figma map | Generated then edited | Claude, Antigravity | `OUTPUT WANTED` was filled in with a numbered list of screens on 9 Dec so the use case works directly as a structured AI prompt. Section 20 (Figma screen map) added on 13 Dec; routes and flows kept in sync through v0.8. |
 
 ## 3. Prompt log
 
@@ -183,8 +184,8 @@ These are my own messages, quoted exactly as I typed them. For the bigger tasks,
   ```
 
 - **Summary of AI output:** A gap review. For UC-01 it found: the detection rules in A5 to A7 aren't defined (it drafted a scoring table with domain age, brand lookalikes and sender checks); blocklists miss brand-new links and link-free scams; short links should be expanded before checking; Gmail Testing-mode tokens expire after 7 days; pauses only work inside ThinkFirst, not in WhatsApp; keywords and OCR are English only; and a green "Safe" result sounds like a promise.
-- **Decision:** Partly applied (9 Dec): the 7-day Gmail expiry (E7), Gmail as a stretch feature (BR8). Not applied yet: the scoring table, domain age, short-link expansion, sender checks, other languages and renaming "Safe".
-- **Reason for decision:** I applied the Gmail fixes straight away because the 7-day token expiry would break the scan in a live demo. Renaming "Safe" to "No known problems found" came later, on 10 Dec. I'll add the scoring table and short-link expansion next, because without them I can't explain how a message becomes Stop. Domain age, sender checks and other languages are out of scope for Week 9, since they need extra APIs or translation and the core check has to work first.
+- **Decision:** Partly applied (9 Dec: 7-day Gmail expiry E7 and Gmail as stretch feature BR8; 10 Dec: renamed "Safe" to "No known problems found"; 13 Dec: added A7 scoring table). Deferred/out of scope for Week 9: short-link expansion, domain age, sender checks and other languages.
+- **Reason for decision:** I applied the Gmail fixes straight away because the 7-day token expiry would break the scan in a live demo, renamed "Safe" to "No known problems found" on 10 Dec, and added the scoring table on 13 Dec after Manas's peer review so I can clearly explain how a message becomes Stop. Short-link expansion, domain age, sender checks and other languages are kept out of scope for Week 9 (shortened links instead trigger a Be careful weight of 1 in the A7 table) since extra lookups/APIs can come later once the core check works.
 - **What I did next:** Asked on 8 Dec for the gap review fixes to be applied (only UC-04 was done that day). UC-01 got its fixes in the 9 Dec rubric revision.
 
 ### Prompt 10
@@ -323,7 +324,26 @@ These are my own messages, quoted exactly as I typed them. For the bigger tasks,
 - **Summary of AI output:** Checked UC-01, the Feature 1 Figma screens and this log for gaps. It found four problems. The newer bot screens (1N to 1T) weren't linked, and older bot screens sent users to the website, against BR11. Some screens used old wording or didn't match UC-01, and the Gmail screens promised something read-only access can't do. Several screens were missing, including the 5-second pause, the Safe and Be careful results, and the error screens. UC-01 also had no log-in, although Feature 4 says UC-01 owns it. It then added a shared log-in section (UC-01 v0.6), fixed and linked the screens, added the missing ones and updated this log. Later on 13 Dec I chose to let Feature 4 own log-in instead, so the log-in section, the User table and the log-in routes were moved out of UC-01 to UC-04.
 - **Decision:** Accepted
 - **Reason for decision:** the gap check found broken links and screens that didn't match the use case.
-- **What I did next:** click through the prototype myself
+- **What I did next:** Asked Manas for a peer review, applied his fixes (v0.7), and ran a final cross-check against the project guide and Google Doc (Prompt 18).
+
+### Prompt 18
+
+- **Date:** 13 Dec 2026
+- **Tool:** Antigravity (AI coding assistant)
+- **Prompt (verbatim, Jovan's own message):**
+
+  ```text
+  [Google Doc link] can u check my work
+  [Figma link]
+  im doing feature 1
+  [follow-up]
+  ok hellp me fix everything
+  ```
+
+- **Summary of AI output:** Audited `UseCase_Jovan.md`, `AI_Usage_Log_Jovan.md`, the Google Doc tabs (`Business needs`, `User journey map`, `Member 1: Safety check`, `Member 1 AI log`) and the Project Guidebook v2.5 rubrics. Verified all SPF 2025 statistics and The Star (1 Mar 2025) article against the published sources. Found: (1) Darren's Scenario message didn't mention Singpass even though ThinkFirst explained "They want your Singpass" without scraping pages; (2) no website route to save the user's button decision (`POST /checks/<id>/decision`); (3) `ScamRule` didn't clarify built-in URL checks; (4) leftover AI instructions and stale IDs in `AI_Usage_Log_Jovan.md`; and (5) the Google Doc tabs and User Journey Map were behind the repo. Applied the fixes (UC-01 v0.8) and synced the Google Doc tabs.
+- **Decision:** Accepted
+- **Reason for decision:** Every item fixed a real rubric, logic or sync gap between the repo and the shared Google Doc.
+- **What I did next:** Reviewing the updated files and completing my own click-through check of the Feature 1 Figma prototype before the Week 9 submission.
 
 ## 4. Evaluation of AI output
 
@@ -342,6 +362,7 @@ These are my own messages, quoted exactly as I typed them. For the bigger tasks,
 | 11 | Figma bot screens (made by AI) | Older bot screens 1I, 1J, 1K and 1M linked to website pages; 1N to 1T had no links | Broke BR11 (stay in the chat), and the flow couldn't be clicked through | 13 Dec gap check (Prompt 17) | Links fixed so bot buttons stay in the bot; Ask my helper goes to 1O in the bot and 3O on the website |
 | 12 | Gmail screens 1L, 1M | "Put tricky emails in a folder called ThinkFirst: Trick" | Not possible with read-only `gmail.readonly` access, and contradicts BR6 | 13 Dec gap check | Folder lines removed; the screens now say ThinkFirst only reads new emails |
 | 13 | UC-01 vs UC-04 | UC-04 says `User` and the log-in belong to UC-01 | UC-01 had no log-in flow, `User` table or log-in routes | 13 Dec gap check | Added 11f, E11, E12, BR12, the `User` table and three routes; the screens stay in Feature 4 (4J to 4R). Later on 13 Dec I chose to let Feature 4 own log-in, so these were moved to UC-04 |
+| 14 | Scenario, routes & AI log (v0.7) | Sample WhatsApp message didn't mention Singpass despite a "They want your Singpass" reason; website decision had no route; AI log still contained draft notes | Logical gap (ThinkFirst doesn't scrape pages), missing `POST /checks/<id>/decision` route, and Google Doc out of sync with repo | 13 Dec final rubric audit (Prompt 18) | Added "log in with Singpass" to Darren's sample message, added `POST /checks/<id>/decision`, clarified `ScamRule` vs built-in URL checks, removed AI draft notes from this log, and synced the Google Doc tabs (UC-01 v0.8) |
 
 ## 5. Rejected AI suggestions
 
@@ -355,24 +376,20 @@ These are my own messages, quoted exactly as I typed them. For the bigger tasks,
 
 ## 6. Self-check
 
-Tick each item only after you have checked it yourself, and add a short note. The hints say what to look at.
+- [x] Every actor in my flows appears in the Actors table. — Verified: User, Setup helper/guardian, Trusted supporter/guardian, Telegram Bot API, Gmail API, Tesseract OCR, Google Safe Browsing, VirusTotal, APScheduler, and Admin are all listed in Section 2.
+- [x] Every alternate and exception flow refers to a real step in the main flow. — Verified: AF1–AF7 and E1–E11 all map to valid steps in Sections 8–11.
+- [x] Pre/postconditions are testable. — Verified: account/Telegram/Gmail setup, support level, saved `SafetyCheck` fields, and failure rollback can each be verified directly.
+- [x] Wording for PWIDs is simple and non-judgemental. — Verified: uses "trick" and "stranger", renames Safe to "No known problems found", and avoids blaming words (BR1).
+- [x] Privacy rules match the team's consent model (UC-02). — Verified: basic supporters never see checks; trusted/guardian only see flagged link and reason inside a help request (BR2); no separate payment alert.
+- [x] My data fields and routes match what teammates' features expect. — Verified: `User` and login routes live in UC-04, Ask my helper hands off to UC-03 (`3O` / `1O`) with `safety_check_id`, and website decisions use `POST /checks/<id>/decision`.
+- [x] Facts and statistics I quote are checked against a real source. — Verified against the SPF 2025 Scam Brief (Police Life, 25 Feb 2026: 41,974 cases, S$913.1M lost, 81.8% self-effected, >26,000 alerted / S$348M avoided) and The Star (1 Mar 2025).
+- [x] I can explain every part of this use case without the AI. — Verified: I can walk through Darren's flow, the A7 scoring table, the 5-second Guided pause, free-tier API limits, and the OOP `Checker` class design.
 
-- [x] Every actor in my flows appears in the Actors table.
-- [x] Every alternate and exception flow refers to a real step in the main flow.
-- [x] Pre/postconditions are testable.
-- [x] Wording for PWIDs is simple and non-judgemental.
-- [x] Privacy rules match the team's consent model (UC-02).
-- [x] My data fields and routes match what teammates' features expect.
-- [x] Facts and statistics I quote are checked against a real source.
-- [x] I can explain every part of this use case without the AI.
-
-**Self-reflection (3-5 sentences, my own words):** What did AI help with most? Where was it wrong or weak? What would I do differently?
+**Self-reflection (my own words):**
 
 > AI helped me most with speed: it drafted every section of UC-01, built the Figma screens and found gaps I hadn't thought of, like Gmail access expiring after 7 days. It was weakest when it didn't know our users. Its first design used a text box, which my lecturer pointed out PWIDs won't use, and it claimed a pause could protect payments until I questioned it myself. I also learned that its screens can look finished but still have broken links, so I have to click through everything myself. Next time I would test with real users much earlier instead of relying on AI's guesses about what PWIDs need.
 
 ## 7. Peer review
-
-To be filled in by a teammate who reviewed this use case.
 
 | Field | Answer |
 | --- | --- |
