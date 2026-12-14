@@ -336,8 +336,6 @@ These are my own messages, quoted exactly as I typed them. For the bigger tasks,
   [Google Doc link] can u check my work
   [Figma link]
   im doing feature 1
-  [follow-up]
-  ok hellp me fix everything
   ```
 
 - **Summary of AI output:** Audited `UseCase_Jovan.md`, `AI_Usage_Log_Jovan.md`, the Google Doc tabs (`Business needs`, `User journey map`, `Member 1: Safety check`, `Member 1 AI log`) and the Project Guidebook v2.5 rubrics. Verified all SPF 2025 statistics and The Star (1 Mar 2025) article against the published sources. Found: (1) Darren's Scenario message didn't mention Singpass even though ThinkFirst explained "They want your Singpass" without scraping pages; (2) no website route to save the user's button decision (`POST /checks/<id>/decision`); (3) `ScamRule` didn't clarify built-in URL checks; (4) leftover AI instructions and stale IDs in `AI_Usage_Log_Jovan.md`; and (5) the Google Doc tabs and User Journey Map were behind the repo. Applied the fixes (UC-01 v0.8) and synced the Google Doc tabs.
