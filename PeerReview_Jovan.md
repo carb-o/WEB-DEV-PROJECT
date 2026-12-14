@@ -3,17 +3,18 @@
 | Field | Answer |
 | --- | --- |
 | Reviewer | Jovan |
-| Use case reviewed |  |
-| Date reviewed |  |
+| Use case reviewed | UC-03 Ask for help and alert a trusted supporter (owner: Manas) |
+| Date reviewed | 14/12/2026 |
 
-> To be filled in by Jovan with their own review of a teammate's use case. The use case's owner fills in the Author response column.
+> Copied word for word from the peer review section of Manas's AI usage log in the team Google Doc ("ThinkFirst Use Cases (Sample Drafts)"). The author's responses are Manas's.
 
 | # | Section | Reviewer comment | Author response | Resolved? (Y/N) |
 | --- | --- | --- | --- | --- |
-| 1 |  |  |  |  |
-| 2 |  |  |  |  |
-| 3 |  |  |  |  |
+| 1 | Member 3 tab (UC-03) — Version & Privacy | The Member 3 tab is still marked v0.3 draft (with "Member3: please review..." at the top) and uses CallStep / feeling instead of the newer HelpStep / CheckIn tables, helper accounts (9f/9g), routes for 3T–3X, and the Section 18 Figma screen map. Please update it to v0.5 while keeping your 13 Dec fixes (attach toggle OFF by default even from a warning, and the deleted-check exception E10 setting safety_check_id to NULL), and clean up the empty rows in the Data and Routes tables. | Updated the Member 3 tab to v0.5, removed the old draft header, switched table references to HelpStep and CheckIn, added helper accounts (9f/9g), 3T–3X routes, and the Section 18 screen map while keeping the 13 Dec attach-toggle and E10 (safety_check_id to NULL) fixes, and cleared empty rows in the Data and Routes tables. | Y |
+| 2 | Personas & route names (UC-03, AI log, Figma 3A–3X) | UC-03's primary persona is Mdm Lim (Learning) with her cousin, but sections 9c-2, 9f, Section 16, your AI Usage Log, and the Figma screens still mix in Darren, Siew Ling, Ms Tan, and /helper/... routes. Please standardise everything to Mdm Lim, her cousin, her second helper, and /supporter/... routes. | Standardised the persona and helper references across UC-03 (9c-2, 9f, Section 16), the AI Usage Log, and Figma (3A–3X) to Mdm Lim, her cousin, and her second helper, and updated routes to /supporter/.... | Y |
+| 3 | Section 9, 11 & 14 (Routes, edge cases & numbering) | (a) 9d step 3 allows users to delete closed requests, so add a POST /help/<id>/delete route to Sections 14 and 16. (b) Since Supporter.phone is optional in UC-02, add a fallback for when a helper has no phone number saved (hide the tel: Call button and show 1799 instead). (c) Move 9e back before 9f, and add HelpStep and CheckIn to the FEATURE: line in Section 16. (d) Optional but helpful for the guidebook: add a brief Python classes section (e.g. AlertChannel with TelegramChannel / EmailChannel). | Added POST /help/<id>/delete to Sections 14 and 16 for 9d step 3, added the missing-phone fallback hiding tel: and showing 1799, reordered 9e before 9f, included HelpStep and CheckIn on the Section 16 FEATURE: line, and added a brief Python classes note (such as AlertChannel and TelegramChannel). | Y |
+| 4 | Figma Feature 3 (Design notes & Prototype flows) | (a) Remove the outdated "Next: test if supporters want SMS..." bullet in Design notes since we don't use SMS, and add HelpStep, CheckIn, and the 3T–3X routes (matching HelpRequest/Notification naming). (b) Remove the extra Figma flow starting points on 3D, 3H, 3O, 3P, 3T, and 3U (Flow 1 / duplicate Feature 3 · Help... badges) so the team file stays one clean clickable flow for Week 9. | Removed the outdated SMS note in Design notes, added HelpStep, CheckIn, and 3T–3X route names (HelpRequest/Notification style), and removed the extra flow starting points on 3D, 3H, 3O, 3P, 3T, and 3U so there is one clean Week 9 clickable flow. | Y |
 
 **Reviewer's overall comment:**
 
-> 
+> Very empathetic and well-thought-out design for Mdm Lim — the one-tap Help button with face photo, calm non-shaming cancel wording, preset quick replies, 10/20/30-minute escalation to 1799, and high-pressure flows (3T Someone is rushing me, 3U hand-over, 3X Do it together, 3V/3W next-day check-in) fit PWID needs really well. Good critical review in your AI log too (catching the 3U Ms Tan mismatch, rejecting paid SMS and auto-closing requests, and catching the attach-default privacy issue). Before Week 9 submission, please update the Member 3 tab to one clean version with your 13 Dec fixes kept, standardise personas/routes to Mdm Lim & /supporter/... across the doc and Figma, add the missing delete route and no-phone fallback, and complete Section 6 of your AI log.
