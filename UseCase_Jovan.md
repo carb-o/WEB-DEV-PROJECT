@@ -9,7 +9,7 @@
 | Primary persona | Darren, 19, support level **Guided** |
 | CRUD entity | `SafetyCheck` |
 | External services (all free) | Telegram Bot API, Gmail API, Tesseract OCR, Google Safe Browsing API, VirusTotal API (free tier), APScheduler |
-| Version / date | v0.9, 14 Dec 2026 (Goal lists all three results, A7 table says an API flag always gives Stop, Telegram link stored on `User` in UC-04). v0.8, 13 Dec 2026 (aligned Scenario message with A5 Singpass rule, added `POST /checks/<id>/decision` route, clarified built-in URL checks alongside `ScamRule`, aligned A11/AF3 bot reply wording, renamed AF2 journey row). v0.7, 13 Dec 2026 (A7 scoring table and E11 after Manas's peer review, save on verdict, ScamRule table, pinning, setup helper actor, extra journey row). v0.6, 13 Dec 2026 (Ask my helper goes to 3O and 1O, Figma screen map; log-in is owned by UC-04). v0.5, 10 Dec (teacher feedback: users who start in the Telegram bot stay in the chat). v0.4, 9 Dec: rubric review fixes |
+| Version / date | v0.9, 14 Dec 2026 (Goal lists all three results, A7 table says an API flag always gives Stop, Telegram link stored on `User` in UC-04, `11c` sets `HelpRequest.safety_check_id` to `NULL` on delete to match UC-03 E10). v0.8, 13 Dec 2026 (aligned Scenario message with A5 Singpass rule, added `POST /checks/<id>/decision` route, clarified built-in URL checks alongside `ScamRule`, aligned A11/AF3 bot reply wording, renamed AF2 journey row). v0.7, 13 Dec 2026 (A7 scoring table and E11 after Manas's peer review, save on verdict, ScamRule table, pinning, setup helper actor, extra journey row). v0.6, 13 Dec 2026 (Ask my helper goes to 3O and 1O, Figma screen map; log-in is owned by UC-04). v0.5, 10 Dec (teacher feedback: users who start in the Telegram bot stay in the chat). v0.4, 9 Dec: rubric review fixes |
 
 > **Changes on 10 Dec 2026 (teacher feedback):** if the user is already in the Telegram bot, it is easier for them to stay in that chat than to move to the website. The bot now gives the full answer in the chat, adds **Mark as safe** on Be careful results, and lets the user view, rename and delete checks there too (8, 11a to 11c, BR11, new Figma screens 1N to 1T). The website stays for setup, connecting Gmail, the full history and admin rules.
 
@@ -156,6 +156,7 @@ Total score: 0 = No known problems found, 1 = Be careful, 2 or more = Stop. So t
 1. User taps **Delete** on a check.
 2. System asks "Delete this check? You cannot undo this." with picture buttons.
 3. User confirms; system deletes the record. In the bot, Delete shows Yes, delete and No, keep it buttons, and the bot replies "Deleted." in the chat (Figma 1S).
+4. If a help request (UC-03) points to this check, the help request is kept and its `safety_check_id` is set to `NULL` (`ON DELETE SET NULL`), so the supporter sees "This check was deleted" rather than a broken link (UC-03 E10).
 
 ### 11d. Background monitoring: re-check saved links (APScheduler)
 1. Every 6 hours, a job picks URLs from checks in the last 7 days whose result was **Safe** or **Be careful**.
