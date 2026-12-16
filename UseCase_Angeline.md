@@ -80,7 +80,7 @@ Wei Ming installs ThinkFirst after a job scam talk at work. He registers, picks 
 
 **Success:**
 
-1. Validated `Profile` preferences (`nickname`, `language`, `support_level`, `suggested_level`, `text_size`, `voice_on`, `high_contrast`, `pay_check_on`) are saved in SQLite (`User` keeps `password_hash` and `pin_hash`).
+1. Validated `Profile` preferences (`language`, `support_level`, `suggested_level`, `text_size`, `voice_on`, `high_contrast`, `pay_check_on`) are saved in SQLite (`User` keeps `nickname`, `password_hash` and `pin_hash`, so helpers have a nickname without a `Profile`).
 2. All linked features (**UC-01 Safety check, UC-02 Consent, UC-03 Help requests**) read the updated `support_level` and accessibility settings on the next page load.
 3. Any change to `support_level` is recorded in `LevelChangeLog` with `changed_by` and a timestamp.
 
@@ -131,7 +131,7 @@ Wei Ming installs ThinkFirst after a job scam talk at work. He registers, picks 
 - Wei Ming taps **Change my level**. He can switch freely between Learning, Guided and Independent at any time without supporter permission (BR1 and BR2). A **guardian** can also change it directly, but only for a **Learning** user.
 - The system shows the **three levels side by side**, with the current level highlighted.
 - Wei Ming picks a new level.
-- The system shows **"Here's what will change:"** with 2 to 3 differences in plain words (for example "Shorter pause on risky links" or "Helpers are only told when you tap Ask my helper").
+- The system shows **"Here's what will change:"** with 2 to 3 differences in plain words (for example "No forced pause on risky links, just one Are you sure?" or "Helpers are only told when you tap Ask my helper").
 - Wei Ming taps **Confirm**.
 - The system saves the new level, logs the change, and tells **only** supporters whose UC-02 consent "Tell them when I change my level" (`alert_level_change`) is on (it is **off by default**). The alert reads: "Wei Ming changed his level to Independent."
 
@@ -168,7 +168,7 @@ UC-04 owns the `User` table and the log-in. Every other feature uses this log-in
 2. **Unlock:** if the user is locked out after 5 wrong tries (E6), the guardian taps **Unlock now**. The lock is removed straight away at every level, because a locked-out user can't approve anything, and the lock would end after 15 minutes anyway.
 3. **Send reset link:** the guardian taps **Send a reset link**. Gmail SMTP sends a password or PIN reset link to the **user's own** verified email, never to the guardian. The guardian never sees or sets the password or PIN (BR1).
 4. **Delete request:** the guardian taps **Delete this account**. This follows 10c step 6: a Learning user must be there and tap the final **Yes**; a Guided or Independent user must confirm with their own PIN.
-5. Every action is written to `GuardianActionLog` and shown to the user under **What Mum changed** (UC-02 BR13).
+5. Every action is written to `GuardianActionLog` and shown to the user under **What your guardian changed** (UC-02 BR13).
 
 ## 11. Alternate flows
 
@@ -176,7 +176,7 @@ UC-04 owns the `User` table and the log-in. Every other feature uses this log-in
 | --- | --- | --- | --- |
 | A1 | 5 | User skips the questions | Default to **Guided**, show "You can change this any time in Me" |
 | A2 | 7 | User picks a less protective level than suggested | Allow it; show one sentence on what changes, no warning tone |
-| A3 | 10b | A supporter suggests a level change | User sees a card "Mum suggests Guided because: [reason]". User can **Accept**, **Not now** or **Talk to Mum** (opens a call). Only the user's choice changes the level |
+| A3 | 10b | A supporter suggests a level change | User sees a card "Your mum suggests Guided because: [reason]". User can **Accept**, **Not now** or **Talk to Mum** (opens a call). Only the user's choice changes the level |
 | A4 | 2 | Setup helper is present | **Helper is with me** mode shows longer explanations and a "Hand the phone back" screen before the PIN step |
 | A5 | 10b | User picks Independent but wants one extra safeguard | The system offers optional extra safeguards, such as the "I'm about to pay someone" button. ThinkFirst cannot see bank or PayNow apps, so this check is self-reported: the user taps it and answers three picture questions (Do you know them in person? Did they contact you first? Are they rushing you?). Any risky answer shows Stop and sends a help request to a helper (UC-03) if the user turned on "Tell them when I tap Ask my helper" in UC-02. There is no separate payment alert. Setup also points to the bank's own Money Lock and new-payee cooling period |
 | A6 | 4–8 | User closes the browser or loses connection halfway through first setup | ThinkFirst saves the steps already done. When the user logs back in, it carries on from the step they left instead of starting over, and uses the safe default (**Guided**) until setup finishes |
@@ -213,7 +213,6 @@ UC-04 owns the `User` table and the log-in. Every other feature uses this log-in
 | --- | --- | --- |
 | id | int, PK | |
 | user_id | int, FK → User, unique | One-to-one |
-| nickname | varchar(30) | |
 | language | enum | en, zh, ms, ta |
 | support_level | enum | learning, guided, independent |
 | suggested_level | enum, nullable | From setup questions |
@@ -224,7 +223,7 @@ UC-04 owns the `User` table and the log-in. Every other feature uses this log-in
 | checkin_on | bool | Default true. Turns the next-day check-in on or off (UC-03 9j) |
 | created_at / updated_at | datetime | |
 
-**User** (owned by UC-04, shared by all features for log-in): id, email, phone, password_hash, pin_hash (empty for helpers), email_verified, failed_attempts, locked_until, telegram_chat_id (nullable, set when the user or helper presses Start in the bot), telegram_link_code and telegram_link_expires_at (one-time code, 24 hours, UC-02 E10), is_admin (bool, default false).
+**User** (owned by UC-04, shared by all features for log-in): id, email, nickname, phone, password_hash, pin_hash (empty for helpers), email_verified, failed_attempts, locked_until, telegram_chat_id (nullable, set when the user or helper presses Start in the bot), telegram_link_code and telegram_link_expires_at (one-time code, 24 hours, UC-02 E10), is_admin (bool, default false).
 
 **LevelChangeLog:** id, user_id, old_level, new_level, changed_by (user or guardian), suggested_by_supporter_id (nullable), changed_at.
 
@@ -242,8 +241,10 @@ UC-04 owns the `User` table and the log-in. Every other feature uses this log-in
 
 | Method | Route | Purpose |
 | --- | --- | --- |
-| GET/POST | /register | Create account |
-| GET/POST | /login | Log in with email and password (shared, 10d) |
+| GET/POST | /register | Create account. Also opens with `?invite=<token>` for a helper (10d step 6) |
+| GET | /register/check-email | "Check your email" page after sign-up (Figma 4I) |
+| GET | /setup | Carry on first setup where the user stopped (A6, Figma 4X) |
+| GET/POST | /login | Log in with email and password (shared, 10d). Also opens with `?invite=<token>` for a helper accepting an invite (UC-02 A1, Figma 2H) |
 | GET/POST | /login/pin | Log in with the picture PIN on a known device |
 | GET/POST | /forgot-password | Ask for a password reset link (Gmail SMTP) |
 | GET/POST | /setup/language, /setup/questions, /setup/level, /setup/access | Setup steps |
@@ -297,7 +298,7 @@ CONSTRAINTS:
 - Level-change notices go only to supporters with UC-02 consent alert_level_change on (default off).
 - Email verification link expires after 24 hours; helpers can't be invited until the email is verified.
 
-DATA MODEL: User(id, email, phone, password_hash, pin_hash, email_verified, failed_attempts, locked_until, telegram_chat_id, telegram_link_code, telegram_link_expires_at, is_admin); Profile(id, user_id, nickname, language, support_level, suggested_level, text_size, voice_on, high_contrast, pay_check_on, checkin_on, created_at, updated_at); LevelChangeLog(id, user_id, old_level, new_level, changed_by, suggested_by_supporter_id, changed_at).
+DATA MODEL: User(id, email, nickname, phone, password_hash, pin_hash, email_verified, failed_attempts, locked_until, telegram_chat_id, telegram_link_code, telegram_link_expires_at, is_admin); Profile(id, user_id, language, support_level, suggested_level, text_size, voice_on, high_contrast, pay_check_on, checkin_on, created_at, updated_at); LevelChangeLog(id, user_id, old_level, new_level, changed_by, suggested_by_supporter_id, changed_at).
 
 ROUTES: GET|POST /register, GET|POST /login, GET|POST /login/pin, GET|POST /forgot-password, /setup/*, GET /me, GET|POST /me/edit, GET|POST /me/level, POST /me/delete, GET|POST /me/pay-check, GET|POST /reset-pin, POST /supporter/suggest-level/<user_id>, GET /guardian/<user_id>/account, POST /guardian/<user_id>/unlock, POST /guardian/<user_id>/reset-link, POST /guardian/<user_id>/delete-request.
 

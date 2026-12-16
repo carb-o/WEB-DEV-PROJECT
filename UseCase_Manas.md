@@ -291,8 +291,9 @@ If the user started in the Telegram bot, steps 2 to 5, 10 and 12 happen as bot m
 | POST | `/help` | Create request and send the first alert |
 | GET | `/help` | List my requests (user) |
 | GET | `/help/<id>` | View one request |
-| POST | `/help/<id>/add` | User adds information |
+| GET/POST | `/help/<id>/add` | Add more page (Figma 3C) and saving what the user adds |
 | POST | `/help/<id>/cancel` | User cancels |
+| GET/POST | `/supporter/notifications` | Helper chooses Telegram or backup email for alerts (Figma 3H) |
 | GET | `/supporter/requests` | Supporter's Help requests page, reached from People I help (`/helping`, UC-02). Needs log-in |
 | GET | `/supporter/requests/<id>` | Supporter views one request (9g) |
 | POST | `/supporter/requests/<id>/ack` | Supporter acknowledges (website) |
@@ -305,7 +306,7 @@ If the user started in the Telegram bot, steps 2 to 5, 10 and 12 happen as bot m
 | GET | `/supporter/requests/<id>/handover` | Next helper's hand-over page (9e step 5) |
 | POST | `/supporter/requests/<id>/steps` | Helper picks the Do it together steps |
 | POST | `/supporter/requests/<id>/steps/<step_id>/tick` | Helper ticks a step |
-| POST | `/telegram/webhook` | Receives Telegram button presses, the /start linking message (UC-02), the user's `/help` command and help buttons (9f), and check-in and nudge answers (9j) |
+| POST | `/telegram/webhook` | Shared with UC-01 (forwarded checks) and UC-02 (/start linking). Receives Telegram button presses, the user's `/help` command and help buttons (9f), and check-in and nudge answers (9j) |
 | GET | `/n/<token>/ack` and `/n/<token>/decline` | One-click email links (signed, single-use token) |
 
 ## 15. User journey (Mdm Lim, Learning, and her cousin)
@@ -348,7 +349,7 @@ CONSTRAINTS:
 - Next-day check-in in the bot (good / a bit worried / still worried) for up to 3 days; "still worried" twice nudges the helper once, plus one 6pm reminder. The user is told first and can turn check-ins off.
 - Secrets (bot token, Gmail app password) come from environment variables.
 DATA MODEL: HelpRequest(id, user_id, reason, voice_note_path, safety_check_id, attach_consent, status, outcome, supporter_note, quick_reply, handled_by, rushed, user_note, user_feeling, created_at, updated_at); Notification(id, help_request_id, supporter_id, channel, sent_at, status, responded_at); HelpStep(id, help_request_id, step, position, ticked_at); CheckIn(id, help_request_id, asked_at, answer, helper_told_at, nudge_sent_at); HelpUpdate(id, help_request_id, author, kind, value, created_at). Supporter has role, contact_method and email (UC-02); the supporter's telegram_chat_id is on their User (UC-04).
-ROUTES: GET /help/new, POST /help, GET /help, GET /help/<id>, POST /help/<id>/add, POST /help/<id>/cancel, GET /supporter/requests, GET /supporter/requests/<id>, POST /supporter/requests/<id>/ack, POST /supporter/requests/<id>/handle, POST /supporter/requests/<id>/reply, GET /help/rushed, POST /help/rushed, GET /help/<id>/together, GET /help/<id>/together.json, GET /supporter/requests/<id>/handover, POST /supporter/requests/<id>/steps, POST /supporter/requests/<id>/steps/<step_id>/tick, POST /telegram/webhook, GET /n/<token>/ack, GET /n/<token>/decline.
+ROUTES: GET /help/new, POST /help, GET /help, GET /help/<id>, GET|POST /help/<id>/add, POST /help/<id>/cancel, GET|POST /supporter/notifications, GET /supporter/requests, GET /supporter/requests/<id>, POST /supporter/requests/<id>/ack, POST /supporter/requests/<id>/handle, POST /supporter/requests/<id>/reply, GET /help/rushed, POST /help/rushed, GET /help/<id>/together, GET /help/<id>/together.json, GET /supporter/requests/<id>/handover, POST /supporter/requests/<id>/steps, POST /supporter/requests/<id>/steps/<step_id>/tick, POST /telegram/webhook, GET /n/<token>/ack, GET /n/<token>/decline.
 FLOWS: Follow main flow 1-12, sections 9a-9j (including 9c-2 quick replies), alternate flows A1-A7 and exception flows E1-E12 from this document.
 OUTPUT WANTED: Low-fidelity mobile wireframes (390 x 844) for the website and mock-ups of the supporter's Telegram chat, one screen per step, labelled 3A, 3B, and so on: (1) home with the big red Help button and the helper's photo (Learning level); (2) "What's wrong?" with 4 picture options and Record voice; (3) Send to [photo] with the attach toggle; (4) "Your helper has been told" with the Call button; (5) the supporter's Telegram alert with I'm on it / Can't help now / Call her; (6) quick-reply buttons and the user's "[Cousin] says" card; (7) user's request status (waiting, helper coming, done); (8) supporter inbox and Mark handled with outcome; (9) "Trying your next helper"; (10) the 30-minute fallback with 1799; (11) error screens for E1, E2 and E5; (12) the user's Ask my helper flow inside the Telegram bot; (13) the helper's Help requests page and one request on the website; (14) the Someone is rushing me card; (15) the next helper's hand-over page; (16) Do it together; (17) the next-day check-in and the helper nudge in Telegram. Use faces and icons instead of names where possible, calm colours (no flashing red text), and large tap targets. After the screens, list which step or flow ID each screen covers.
 ```
