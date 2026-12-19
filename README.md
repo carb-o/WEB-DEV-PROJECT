@@ -2,7 +2,7 @@
 
 **Helping persons with intellectual disabilities (PWIDs) pause, check, and get help before a scam does harm.**
 
-Built for **Nanyang Polytechnic · School of Information Technology** (Dell InnovateDash, in partnership with **MINDS**) using **Python Flask, Jinja2, OOP classes, SQLite, and a Telegram bot**.
+Built for Dell InnovateDash, in partnership with **MINDS** using **Python Flask, Jinja2, OOP classes, SQLite, and a Telegram bot**.
 
 ---
 
