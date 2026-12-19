@@ -6,7 +6,7 @@
 | --- | --- |
 | Student name | Angeline Sim |
 | Admin number | 262355N |
-| Feature / use case | e.g. UC-04: Profile & level |
+| Feature / use case | UC-04: Profile & level |
 | Submission file | UseCase_<Name>.md |
 | Date range of AI use | 9-12 Dec |
 
