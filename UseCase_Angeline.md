@@ -131,7 +131,7 @@ Wei Ming installs ThinkFirst after a job scam talk at work. He registers, picks 
 - Wei Ming taps **Change my level**. He can switch freely between Learning, Guided and Independent at any time without supporter permission (BR1 and BR2). A **guardian** can also change it directly, but only for a **Learning** user.
 - The system shows the **three levels side by side**, with the current level highlighted.
 - Wei Ming picks a new level.
-- The system shows **"Here's what will change:"** with 2 to 3 differences in plain words (for example "Shorter pause on risky links" or "Helpers are only told when you tap Ask my helper").
+- The system shows **"Here's what will change:"** with 2 to 3 differences in plain words (for example "No forced pause on risky links" or "Helpers are only told when you tap Ask my helper").
 - Wei Ming taps **Confirm**.
 - The system saves the new level, logs the change, and tells **only** supporters whose UC-02 consent "Tell them when I change my level" (`alert_level_change`) is on (it is **off by default**). The alert reads: "Wei Ming changed his level to Independent."
 

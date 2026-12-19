@@ -332,7 +332,7 @@ OUTPUT WANTED: Low-fidelity mobile wireframes (390 x 844), one screen per step, 
 | --- | --- | --- |
 | 2A | My trusted supporters: each helper's priority, role, what they can see, Edit, Pause, Remove, and a link to What Mum changed | 9a |
 | 2A-paused | My trusted supporters with one helper paused and a Resume button | 9c |
-| 2B | Add a supporter: name, relationship, type, phone or email, and the three alert switches (all off) | Main flow 1 to 6, BR1 |
+| 2B | Add a supporter: name, relationship, type, email (required), phone number (optional), and the three alert switches (all off) | Main flow 1 to 6, BR1 |
 | 2E | "What kind of supporter?" pop-up: Basic, Trusted, Guardian | Main flow 3, A5 |
 | 2B2 | Who should we ask first? (drag to set the order) | Main flow 7, 9b step 3, E11 |
 | 2B3 | Yes, that's right: what the helper will know and will never see | Main flow 8, BR2 |

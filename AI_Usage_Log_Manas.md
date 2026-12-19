@@ -151,14 +151,14 @@ List at least the most important suggestions you chose **not** to use.
 
 Tick each item only after you have checked it yourself, and add a short note.
 
-  - ~~~~Every actor in my flows appears in the Actors table. Note:~~~~
-  - ~~~~Every alternate and exception flow refers to a real step in the main flow. Note:~~~~
-  - ~~~~Pre/postconditions are testable. Note:~~~~
-  - ~~~~Wording for PWIDs is simple and non-judgemental. Note:~~~~
-  - ~~~~Privacy rules match the team's consent model (UC-02). Note:~~~~
-  - ~~~~My data fields and routes match what teammates' features expect. Note:~~~~
-  - ~~~~Facts and statistics I quote are checked against a real source. Note:~~~~
-  - ~~~~I can explain every part of this use case without the AI. Note:~~~~
+- [x] Every actor in my flows appears in the Actors table. Note:
+- [x] Every alternate and exception flow refers to a real step in the main flow. Note:
+- [x] Pre/postconditions are testable. Note:
+- [x] Wording for PWIDs is simple and non-judgemental. Note:
+- [x] Privacy rules match the team's consent model (UC-02). Note:
+- [x] My data fields and routes match what teammates' features expect. Note:
+- [x] Facts and statistics I quote are checked against a real source. Note:
+- [x] I can explain every part of this use case without the AI. Note:
 
 **Self-reflection (3-5 sentences, my own words):** What did AI help with most? Where was it wrong or weak? What would I do differently?
 

@@ -149,14 +149,14 @@ List at least the most important suggestions you chose **not** to use.
 
 Tick each item only after you have checked it yourself, and add a short note.
 
-  - ~~~~Every actor in my flows appears in the Actors table. Note: Verified all 8 actors (User, Supporter, Guardian, Setup helper, Gmail SMTP, Telegram Bot API, Deputy, Admin) in Section 2 match Sections 8–11.~~~~
-  - ~~~~Every alternate and exception flow refers to a real step in the main flow. Note: checked all A1–A7 and E1–E11 step references against Section 8 (1–12) and Section 9 (9a–9e).~~~~
-  - ~~~~Pre/postconditions are testable. Note: confirmed login state, active helper count (less than 3), email format, and database records (Supporter, ConsentSetting, ConsentAudit, GuardianActionLog) can be tested directly.~~~~
-  - ~~~~Wording for PWIDs is simple and non-judgemental. Note: rewrote Sections 1 to 8 in plain language with picture cards and explicit "will know" and "will never see" summaries.~~~~
-  - ~~~~Privacy rules match the team's consent model (UC-02). Note: enforced opt in defaults (BR1), zero access to private chats/photos/location (BR2) and full guardian transparency (BR12–BR13).~~~~
-  - ~~~~My data fields and routes match what teammates' features expect. Note: Removed alert_big_payment to match UC01/UC04, aligned /register and /login and ensured helper priority feeds UC03 escalation.~~~~
-  - ~~~~Facts and statistics I quote are checked against a real source. Note: Checked our CPF Trusted Contact design inspiration and verified our Business Needs Need 4 case against The Star (1 Mar 2025), noting the Singapore PWID data gap for MINDS validation.~~~~
-  - ~~~~I can explain every part of this use case without the AI. Note: I designed the core role/consent logic, rewrote Sections 1 to 8 in my own words and reviewed every database table, route, and Figma screen.~~~~
+- [x] Every actor in my flows appears in the Actors table. Note: Verified all 8 actors (User, Supporter, Guardian, Setup helper, Gmail SMTP, Telegram Bot API, Deputy, Admin) in Section 2 match Sections 8–11.
+- [x] Every alternate and exception flow refers to a real step in the main flow. Note: checked all A1–A7 and E1–E11 step references against Section 8 (1–12) and Section 9 (9a–9e).
+- [x] Pre/postconditions are testable. Note: confirmed login state, active helper count (less than 3), email format, and database records (Supporter, ConsentSetting, ConsentAudit, GuardianActionLog) can be tested directly.
+- [x] Wording for PWIDs is simple and non-judgemental. Note: rewrote Sections 1 to 8 in plain language with picture cards and explicit "will know" and "will never see" summaries.
+- [x] Privacy rules match the team's consent model (UC-02). Note: enforced opt in defaults (BR1), zero access to private chats/photos/location (BR2) and full guardian transparency (BR12–BR13).
+- [x] My data fields and routes match what teammates' features expect. Note: Removed alert_big_payment to match UC01/UC04, aligned /register and /login and ensured helper priority feeds UC03 escalation.
+- [x] Facts and statistics I quote are checked against a real source. Note: Checked our CPF Trusted Contact design inspiration and verified our Business Needs Need 4 case against The Star (1 Mar 2025), noting the Singapore PWID data gap for MINDS validation.
+- [x] I can explain every part of this use case without the AI. Note: I designed the core role/consent logic, rewrote Sections 1 to 8 in my own words and reviewed every database table, route, and Figma screen.
 
 **Self-reflection (3-5 sentences, my own words):** What did AI help with most? Where was it wrong or weak? What would I do differently?
 
