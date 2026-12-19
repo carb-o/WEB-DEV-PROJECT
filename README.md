@@ -41,4 +41,3 @@ Users always choose their own support level (supporters can only suggest a chang
 ## Project Links
 
 - **Figma Wireframes & Prototype:** [ThinkFirst – Web App Wireframes (Flask)](https://www.figma.com/design/CAWY2MHB1mmsapGQyOZK2T/ThinkFirst-%E2%80%93-Web-App-Wireframes--Flask-?node-id=0-1)
-- **Team Google Doc (Business Needs & User Journey Maps):** [ThinkFirst Project Doc](https://docs.google.com/document/d/1j6D2s_AJDrx_CMBG4Uzi3BZHorURvvFVX5tPCExrCZE/edit)
